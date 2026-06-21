@@ -7,42 +7,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg: #ffffff;
-      --surface: #f7f6f3;
-      --surface-hover: #efefec;
-      --border: #e9e9e7;
-      --text-primary: #37352f;
-      --text-secondary: #787774;
-      --text-tertiary: #b0aeaa;
-      --accent: #2eaadc;
-      --radius: 10px;
-    }
-
+    /* Home-specific */
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg);
-      color: var(--text-primary);
-      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .home-wrap {
+      flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 40px 20px;
     }
 
-    .card {
+    .home-card {
       width: 100%;
       max-width: 480px;
     }
 
-    /* Profile section */
     .profile {
       display: flex;
       flex-direction: column;
@@ -84,56 +69,10 @@
       max-width: 340px;
     }
 
-    /* Divider */
-    .divider {
-      height: 1px;
-      background: var(--border);
-      margin-bottom: 20px;
-    }
-
-    /* Social icons row */
     .socials {
       display: flex;
       justify-content: center;
       gap: 12px;
-    }
-
-    .social-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
-      border: 1px solid var(--border);
-    }
-
-    .social-btn:hover {
-      background: var(--surface-hover);
-      color: var(--text-primary);
-      transform: translateY(-1px);
-    }
-
-    .social-btn:active {
-      transform: translateY(0);
-    }
-
-    .social-btn svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-    }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      margin-top: 32px;
-      font-size: 12px;
-      color: var(--text-tertiary);
     }
 
     @media (max-width: 480px) {
@@ -143,46 +82,54 @@
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="profile">
-      <div class="avatar-wrap">
-        <img src="my-notion-face-transparent.png" alt="Ashley Nguyen" />
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Ashley Nguyen</a>
+      <div class="nav-links">
+        <a href="about.html" class="nav-link">About</a>
+        <a href="work.html" class="nav-link">Work</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </div>
-      <h1 class="name">Ashley Nguyen</h1>
-      <p class="bio">Product manager based in Vietnam. I do PM work, edit videos &amp; images, and am learning to build things with Claude.</p>
     </div>
+  </nav>
 
-    <div class="divider"></div>
+  <div class="home-wrap">
+    <div class="home-card">
+      <div class="profile">
+        <div class="avatar-wrap">
+          <img src="assets/images/my-notion-face-transparent.png" alt="Ashley Nguyen" />
+        </div>
+        <h1 class="name">Ashley Nguyen</h1>
+        <p class="bio">Product manager based in Vietnam. I do PM work, edit videos &amp; images, and am learning to build things with Claude.</p>
+      </div>
 
-    <div class="socials">
-      <!-- Instagram -->
-      <a class="social-btn" href="https://www.instagram.com/thwng.23_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
-        </svg>
-      </a>
+      <div class="divider"></div>
 
-      <!-- LinkedIn -->
-      <a class="social-btn" href="https://www.linkedin.com/in/ashleyngn/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-          <rect x="2" y="9" width="4" height="12"/>
-          <circle cx="4" cy="4" r="2"/>
-        </svg>
-      </a>
+      <div class="socials">
+        <a class="social-btn" href="https://www.instagram.com/thwng.23_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+        <a class="social-btn" href="https://www.linkedin.com/in/ashleyngn/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+        <a class="social-btn" href="mailto:ashley@qikify.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <polyline points="2,4 12,13 22,4"/>
+          </svg>
+        </a>
+      </div>
 
-      <!-- Email -->
-      <a class="social-btn" href="mailto:ashley@qikify.com" aria-label="Email">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="4" width="20" height="16" rx="2"/>
-          <polyline points="2,4 12,13 22,4"/>
-        </svg>
-      </a>
+      <p class="footer">Made with Claude ✦</p>
     </div>
-
-    <p class="footer">Made with Claude ✦</p>
   </div>
 </body>
 </html>
