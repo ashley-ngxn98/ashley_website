@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Yan Liu — Product Designer</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border: 0 solid currentColor; }
+html { -webkit-text-size-adjust: 100%; line-height: normal; }
+body { margin: 0; }
+ul, ol, menu { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea, optgroup { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; margin: 0; text-align: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+table { border-collapse: separate; border-spacing: 0; }
+img, picture, video, canvas, svg { display: inline-block; }
+/* Lottie runtime fit: the player re-mounts its svg/canvas into an absolute overlay that fills
+   the host's captured (per-viewport, definite) box. Force that runtime media to fit the box so
+   an aspect-mismatched viewBox (e.g. a portrait animation in a shorter, letterboxed source box)
+   can't inflate past the pinned height. Scoped to the runtime-marked host only. */
+[data-ditto-lottie] > div > svg, [data-ditto-lottie] > div > canvas { width: 100%; height: 100%; display: block; }
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+/* Neutralize UA text defaults to inherit so the generator's default-skipping is
+   correct: a property equal to its inherited value is simply not emitted. */
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+b, strong, th { font-weight: inherit; }
+em, i, cite, var, dfn, address, q { font-style: inherit; }
+small, big, sub, sup { font-size: inherit; }
+sub, sup { vertical-align: inherit; }
+code, kbd, samp, pre, tt, var { font-family: inherit; font-size: inherit; }
+mark { background-color: transparent; color: inherit; }
+abbr[title] { text-decoration: none; }
+fieldset, legend { min-width: 0; }
+
+/* fonts */
+@font-face {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("public/assets/cloned/fonts/d28ca8dfd78a.woff2") format("woff2");
+}
+
+/* tokens */
+:root {
+  --background: rgb(18, 18, 18);
+  --foreground: rgb(240, 239, 233);
+  --primary: rgb(185, 217, 247);
+  --border: rgb(58, 58, 56);
+  --muted-foreground: rgb(138, 138, 138);
+  --color-001: rgb(26, 26, 26);
+  --color-002: rgb(207, 207, 202);
+}
+
+:root {
+  /* fonts */
+  --font-body: ui-monospace, "SF Mono", Menlo, Monaco, "Cascadia Code", "Roboto Mono", monospace;
+  --font-001: Arial;
+  /* fontSizes */
+  --font-size-001: 13.3333px;
+  --font-size-002: 15px;
+  --font-size-003: 16px;
+  --font-size-004: 57.6px;
+  /* fontWeights */
+  --font-weight-001: 400;
+  --font-weight-002: 600;
+  /* lineHeights */
+  --line-height-001: 25.6px;
+  --line-height-002: 15px;
+  --line-height-003: 92.16px;
+  --line-height-004: 24px;
+  /* spacing */
+  --space-001: 2px;
+  --space-002: 4px;
+  --space-003: 17.6px;
+  --space-004: 64px;
+  /* radii */
+  --radius-001: 6px;
+  --radius-002: 50%;
+  --radius-003: 999px;
+  /* breakpoints */
+  --bp-375: 375px;
+  --bp-768: 768px;
+  --bp-1280: 1280px;
+  --bp-1920: 1920px;
+}
+
+
+/* page base */
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+html, body { overflow-x: clip; }
+
+/* nodes */
+@keyframes cdspin { 
+  100% { transform: rotate(360deg); }
+}
+
+.cn0{display:block;color:var(--foreground);font-family:var(--font-body);font-size:var(--font-size-003);font-weight:var(--font-weight-001);font-style:normal;line-height:var(--line-height-001);letter-spacing:normal;word-spacing:0px;text-align:start;text-transform:none;white-space:normal;word-break:normal;overflow-wrap:normal;text-indent:0px;text-shadow:none;font-variant-caps:normal;font-feature-settings:normal;list-style-position:outside;writing-mode:horizontal-tb;direction:ltr;background-color:var(--background)}
+.cn1{width:38px;height:38px;border-width:1px;border-style:solid;border-color:var(--border);display:flex;position:fixed;top:24px;right:24px;z-index:50;border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;color:var(--muted-foreground);font-family:var(--font-001);font-size:var(--font-size-001);line-height:var(--line-height-002);text-align:center;background-color:var(--background);cursor:pointer}
+.cn2{width:auto;height:18px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn3{width:18px;height:18px;display:none;min-width:0px;overflow-x:hidden;overflow-y:hidden}
+.cn4{display:block;max-width:1080px;margin-right:auto;margin-left:auto;padding-right:var(--space-004);padding-left:var(--space-004)}
+.cn5{height:800px;display:flex;position:sticky;top:0px;z-index:0;padding-top:96px;padding-bottom:96px;flex-direction:column;justify-content:center}
+.cn6{display:block;max-width:680px;margin-right:auto;margin-left:auto;text-align:left}
+.cn7{display:block;margin-bottom:19.2px;font-size:var(--font-size-004);font-weight:var(--font-weight-002);line-height:var(--line-height-003);letter-spacing:-1.152px;white-space:nowrap;text-wrap:nowrap}
+.cn8{display:inline-block;cursor:pointer}
+.cn9{display:inline-block;white-space:pre}
+.cn10{display:inline-block;white-space:pre}
+.cn11{display:inline-block;white-space:pre}
+.cn12{display:inline-block;vertical-align:middle;font-size:40.32px;font-weight:var(--font-weight-001);line-height:64.512px;white-space:pre}
+.cn13{display:inline-block;white-space:pre}
+.cn14{display:inline-block;font-style:italic;white-space:pre}
+.cn15{display:inline-block;font-style:italic;white-space:pre}
+.cn16{display:inline-block;font-style:italic;white-space:pre}
+.cn17{display:flex;margin-bottom:38.4px;flex-wrap:wrap;align-items:center;row-gap:22.4px;column-gap:22.4px}
+.cn18{display:flex;align-items:center;color:var(--muted-foreground);cursor:pointer}
+.cn19{width:auto;height:19px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn20{display:flex;align-items:center;color:var(--muted-foreground);cursor:pointer}
+.cn21{display:block;font-family:"Material Symbols Outlined";font-size:22px;line-height:22px;white-space:nowrap;text-wrap:nowrap;font-feature-settings:"liga"}
+.cn22{display:flex;align-items:center;color:var(--muted-foreground);cursor:pointer}
+.cn23{width:auto;height:19px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn24{display:flex;align-items:center;color:var(--muted-foreground);cursor:pointer}
+.cn25{width:auto;height:19px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn26{display:flex;align-items:center;color:var(--muted-foreground);cursor:pointer}
+.cn27{width:auto;height:19px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn28{display:flex;align-items:center;color:var(--muted-foreground);cursor:pointer}
+.cn29{width:auto;height:19px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn30{display:flex;align-items:center;color:var(--muted-foreground);cursor:pointer}
+.cn31{width:auto;height:19px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn32{display:block}
+.cn33{height:72px;display:block;color:var(--color-002);font-size:var(--font-size-002);line-height:var(--line-height-004)}
+.cn34{display:inline;color:var(--foreground);font-style:italic}
+.cn35{display:inline;color:var(--foreground);font-style:italic}
+.cn36{height:72px;display:block;margin-top:var(--space-003);color:var(--color-002);font-size:var(--font-size-002);line-height:var(--line-height-004)}
+.cn37{display:inline;padding-right:2.25px;padding-left:2.25px;border-top-left-radius:2px;border-top-right-radius:2px;border-bottom-right-radius:2px;border-bottom-left-radius:2px;color:var(--color-001);white-space:nowrap;text-wrap:nowrap;background-color:var(--primary)}
+.cn38{display:block;margin-top:var(--space-003);color:var(--color-002);font-size:var(--font-size-002);line-height:var(--line-height-004)}
+.cn39{height:800px;min-height:100vh;display:block;position:sticky;top:0px;z-index:1;padding-top:var(--space-004);padding-bottom:112px;column-gap:var(--space-003);overflow-x:hidden;overflow-y:hidden;background-color:var(--background)}
+.cn40{display:block;margin-bottom:var(--space-003);transform:matrix(1, 0, 0, 1, 0, -16.19);transform-origin:152.797px 0px}
+.cn41{width:100%;height:0px;display:block;border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);overflow-x:clip;overflow-y:clip;object-fit:contain}
+.cn42{display:block;margin-bottom:var(--space-003);transform:matrix(1, 0, 0, 1, 0, 28);transform-origin:152.797px 0px}
+.cn43{width:100%;height:0px;display:block;border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);overflow-x:clip;overflow-y:clip;object-fit:contain}
+.cn44{display:block;margin-bottom:var(--space-003);transform:matrix(1, 0, 0, 1, 0, -21.66);transform-origin:152.797px 0px}
+.cn45{width:100%;height:0px;display:block;border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);overflow-x:clip;overflow-y:clip;object-fit:contain}
+.cn46{display:block;margin-bottom:var(--space-003);transform:matrix(1, 0, 0, 1, 0, 18.84);transform-origin:152.797px 0px;margin-left:auto;margin-right:auto}
+.cn47{width:100%;height:0px;display:block;border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);overflow-x:clip;overflow-y:clip;object-fit:contain}
+.cn48{display:block;margin-bottom:var(--space-003);transform:matrix(1, 0, 0, 1, 0, -21.07);transform-origin:152.797px 0px;margin-left:auto;margin-right:auto}
+.cn49{width:100%;height:0px;display:block;border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);overflow-x:clip;overflow-y:clip;object-fit:contain}
+.cn50{display:block;margin-bottom:var(--space-003);transform:matrix(1, 0, 0, 1, 0, 17.61);transform-origin:152.797px 0px;margin-left:auto;margin-right:auto}
+.cn51{width:100%;height:0px;display:block;border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);overflow-x:clip;overflow-y:clip;object-fit:contain}
+.cn52{display:block;margin-bottom:var(--space-003);transform:matrix(1, 0, 0, 1, 0, -15.11);transform-origin:152.797px 0px}
+.cn53{width:100%;height:0px;display:block;border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);overflow-x:clip;overflow-y:clip;object-fit:contain}
+.cn54{display:block;margin-bottom:var(--space-003);transform:matrix(1, 0, 0, 1, 0, 28);transform-origin:152.797px 0px}
+.cn55{width:100%;height:0px;display:block;border-top-left-radius:var(--radius-001);border-top-right-radius:var(--radius-001);border-bottom-right-radius:var(--radius-001);border-bottom-left-radius:var(--radius-001);overflow-x:clip;overflow-y:clip;object-fit:contain}
+.cn56{height:800px;min-height:100vh;display:flex;position:sticky;top:0px;z-index:2;padding-top:80px;padding-right:var(--space-004);padding-bottom:80px;padding-left:var(--space-004);flex-direction:column;justify-content:center;align-items:center;row-gap:38.4px;column-gap:38.4px;overflow-x:hidden;overflow-y:hidden;background-color:var(--background)}
+.cn57{width:400px;display:flex;position:relative;top:0px;right:0px;bottom:0px;left:0px;padding-top:14px;padding-right:24px;padding-bottom:6px;padding-left:134px;border-top-left-radius:20px;border-top-right-radius:20px;border-bottom-right-radius:20px;border-bottom-left-radius:20px;align-items:center;background-color:rgb(255, 255, 255);box-shadow:rgba(0, 0, 0, 0.14) 0px 6px 20px 0px}
+.cn58{width:158px;height:158px;display:block;position:absolute;top:60.9219px;left:-48px;min-width:0px;border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);overflow-x:hidden;overflow-y:hidden;box-shadow:rgba(0, 0, 0, 0.3) 0px 8px 22px 0px;transform:matrix(1, 0, 0, 1, 0, -79);transform-origin:79px 79px}
+.cn59{width:158px;height:158px;display:block;overflow-x:clip;overflow-y:clip;object-fit:cover;animation-name:cdspin;animation-duration:7s;animation-timing-function:linear;animation-iteration-count:infinite}
+.cn60{width:24px;height:24px;display:block;position:absolute;top:79px;left:79px;border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);background-color:var(--background);box-shadow:rgba(0, 0, 0, 0.15) 0px 0px 0px 1px;transform:matrix(1, 0, 0, 1, -12, -12);transform-origin:12px 12px}
+.cn61{width:100%;display:block;min-width:0px;flex-grow:1}
+.cn62{display:flex;justify-content:space-between;align-items:flex-start;row-gap:10px;column-gap:10px}
+.cn63{display:block}
+.cn64{display:block;color:var(--color-001);font-size:14.72px;line-height:17.664px}
+.cn65{display:block;margin-top:var(--space-001);color:rgb(107, 107, 107);font-size:12px;line-height:19.2px}
+.cn66{display:flex;padding-top:var(--space-001);padding-bottom:var(--space-001);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;flex-shrink:0;color:rgb(154, 154, 154);font-family:var(--font-001);font-size:var(--font-size-001);line-height:var(--line-height-002);text-align:center;cursor:pointer}
+.cn67{width:auto;height:18px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn68{width:18px;height:18px;display:none;min-width:0px;overflow-x:hidden;overflow-y:hidden}
+.cn69{height:5px;display:block;position:relative;top:0px;right:0px;bottom:0px;left:0px;margin-top:16px;margin-right:6px;margin-bottom:7px;border-top-left-radius:var(--radius-003);border-top-right-radius:var(--radius-003);border-bottom-right-radius:var(--radius-003);border-bottom-left-radius:var(--radius-003);background-color:rgb(231, 231, 226);cursor:pointer}
+.cn70{width:6px;height:100%;display:block;position:absolute;top:0px;min-width:6px;border-top-left-radius:var(--radius-003);border-top-right-radius:var(--radius-003);border-bottom-right-radius:var(--radius-003);border-bottom-left-radius:var(--radius-003);background-color:var(--color-001)}
+.cn70::after{content:"";display:block;position:absolute;top:2.5px;right:-12px;bottom:-9.5px;left:6px;width:12px;height:12px;background-color:rgb(26, 26, 26);transform:matrix(1, 0, 0, 1, -6, -6);transform-origin:6px 6px;border-top-left-radius:var(--radius-002)}
+.cn71{display:flex;justify-content:space-between;align-items:center}
+.cn72{height:28px;display:flex;margin-left:-4px;padding-top:var(--space-002);padding-bottom:var(--space-002);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;color:var(--color-001);font-family:var(--font-001);font-size:var(--font-size-001);line-height:var(--line-height-002);text-align:center;cursor:pointer}
+.cn73{width:auto;height:20px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn74{height:35px;display:flex;padding-top:var(--space-002);padding-right:var(--space-002);padding-bottom:var(--space-002);padding-left:var(--space-002);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;color:var(--color-001);font-family:var(--font-001);font-size:var(--font-size-001);line-height:var(--line-height-002);text-align:center;cursor:pointer}
+.cn75{width:auto;height:27px;display:block;overflow-x:hidden;overflow-y:hidden}
+.cn76{width:27px;height:27px;display:none;min-width:0px;overflow-x:hidden;overflow-y:hidden}
+.cn77{height:28px;display:flex;padding-top:var(--space-002);padding-bottom:var(--space-002);border-top-left-radius:var(--radius-002);border-top-right-radius:var(--radius-002);border-bottom-right-radius:var(--radius-002);border-bottom-left-radius:var(--radius-002);justify-content:center;align-items:center;color:var(--color-001);font-family:var(--font-001);font-size:var(--font-size-001);line-height:var(--line-height-002);text-align:center;cursor:pointer}
+.cn78{width:auto;height:20px;display:block;overflow-x:hidden;overflow-y:hidden}
+
+@media (max-width: 571px) {
+.cn4{padding-right:24px;padding-left:24px}
+.cn5{height:812px;padding-top:48px;padding-bottom:48px}
+.cn7{font-size:24px;line-height:38.4px;letter-spacing:-0.48px}
+.cn12{font-size:16.8px;line-height:26.88px}
+.cn33{height:144px}
+.cn36{height:144px}
+.cn39{height:1385.5px;position:relative;right:0px;bottom:0px;left:0px;padding-top:32px;padding-bottom:var(--space-004);column-gap:11.2px;min-height:0}
+.cn40{opacity:0.3;margin-bottom:11.2px;transform:matrix(0.6, 0, 0, 0.6, 0, 23.47);transform-origin:163.5px 75px;margin-left:auto;margin-right:auto}
+.cn41{height:150px}
+.cn42{opacity:0.3;margin-bottom:11.2px;transform:matrix(0.6, 0, 0, 0.6, 0, -28);transform-origin:163.5px 75px;margin-left:auto;margin-right:auto}
+.cn43{height:150px}
+.cn44{opacity:0.3;margin-bottom:11.2px;transform:matrix(0.6, 0, 0, 0.6, 0, 21.31);transform-origin:163.5px 75px;margin-left:auto;margin-right:auto}
+.cn45{height:150px}
+.cn46{opacity:0.3;margin-bottom:11.2px;transform:matrix(0.6, 0, 0, 0.6, 0, -24.96);transform-origin:163.5px 75px}
+.cn47{height:150px}
+.cn48{opacity:0.3;margin-bottom:11.2px;transform:matrix(0.6, 0, 0, 0.6, 0, -28);transform-origin:163.5px 75px}
+.cn49{height:150px}
+.cn50{opacity:0.3;margin-bottom:11.2px;transform:matrix(0.6, 0, 0, 0.6, 0, 26.23);transform-origin:163.5px 75px}
+.cn51{height:150px}
+.cn52{opacity:0.3;margin-bottom:11.2px;transform:matrix(0.6, 0, 0, 0.6, 0, -28);transform-origin:163.5px 75px;margin-left:auto;margin-right:auto}
+.cn53{height:150px}
+.cn54{opacity:0.3;margin-bottom:11.2px;transform:matrix(0.6, 0, 0, 0.6, 0, 28);transform-origin:163.5px 75px;margin-left:auto;margin-right:auto}
+.cn55{height:150px}
+.cn56{height:314.391px;position:relative;right:0px;bottom:0px;left:0px;padding-top:48px;padding-right:20px;padding-bottom:var(--space-004);padding-left:20px;row-gap:22.4px;column-gap:22.4px;min-height:0;overflow-x:initial;overflow-y:initial}
+.cn57{width:330px;padding-top:93.75px;padding-right:22px;padding-bottom:16px;padding-left:22px;flex-direction:column}
+.cn58{width:165px;height:165px;top:0px;left:165px;transform:matrix(1, 0, 0, 1, -82.5, -82.5);transform-origin:82.5px 82.5px}
+.cn59{width:165px;height:165px}
+.cn60{top:82.5px;left:82.5px}
+.cn64{font-size:13.12px;line-height:15.744px}
+.cn65{font-size:10.56px;line-height:16.896px}
+.cn69{margin-top:12px;margin-bottom:6px}
+}
+
+@media (min-width: 572px) and (max-width: 1024px) {
+.cn4{padding-right:38.4px;padding-left:38.4px}
+.cn5{height:1024px;padding-top:61.44px;padding-bottom:61.44px}
+.cn7{font-size:46.08px;line-height:73.728px;letter-spacing:-0.9216px}
+.cn12{font-size:32.256px;line-height:51.6096px}
+.cn39{height:1024px;padding-top:38.4px;padding-bottom:69.12px;column-gap:11.2px}
+.cn40{margin-bottom:11.2px;transform:matrix(1, 0, 0, 1, 0, -19.11);transform-origin:170.008px 75px}
+.cn41{height:150px}
+.cn42{margin-bottom:11.2px;transform-origin:170.008px 75px}
+.cn43{height:150px}
+.cn44{margin-bottom:11.2px;transform:matrix(1, 0, 0, 1, 0, -23.74);transform-origin:170.008px 75px}
+.cn45{height:150px}
+.cn46{margin-bottom:11.2px;transform:matrix(1, 0, 0, 1, 0, 28);transform-origin:170.008px 75px;margin-left:0;margin-right:0}
+.cn47{height:150px}
+.cn48{margin-bottom:11.2px;transform:matrix(1, 0, 0, 1, 0, -19.11);transform-origin:170.008px 75px;margin-left:0;margin-right:0}
+.cn49{height:150px}
+.cn50{margin-bottom:11.2px;transform:matrix(1, 0, 0, 1, 0, 15.63);transform-origin:170.008px 75px;margin-left:0;margin-right:0}
+.cn51{height:150px}
+.cn52{margin-bottom:11.2px;transform:matrix(1, 0, 0, 1, 0, -26.59);transform-origin:170.008px 75px}
+.cn53{height:150px}
+.cn54{margin-bottom:11.2px;transform-origin:170.008px 75px}
+.cn55{height:150px}
+.cn56{height:1024px;padding-top:53.76px;padding-right:38.4px;padding-bottom:53.76px;padding-left:38.4px;row-gap:30.72px;column-gap:30.72px}
+.cn58{top:60px}
+.cn64{font-size:13.824px;line-height:16.5888px}
+.cn65{font-size:11.52px;line-height:18.432px}
+}
+
+@media (min-width: 1601px) {
+.cn5{height:1080px}
+.cn39{height:1080px}
+.cn40{transform:matrix(1, 0, 0, 1, 0, -20.72);transform-origin:152.797px 75px}
+.cn41{height:150px}
+.cn42{transform-origin:152.797px 75px}
+.cn43{height:150px}
+.cn44{transform:matrix(1, 0, 0, 1, 0, -25.39);transform-origin:152.797px 75px}
+.cn45{height:150px}
+.cn46{transform:matrix(1, 0, 0, 1, 0, 23.26);transform-origin:152.797px 75px}
+.cn47{height:150px}
+.cn48{transform:matrix(1, 0, 0, 1, 0, -25.6);transform-origin:152.797px 75px}
+.cn49{height:150px}
+.cn50{transform:matrix(1, 0, 0, 1, 0, 20.26);transform-origin:152.797px 75px}
+.cn51{height:150px}
+.cn52{transform:matrix(1, 0, 0, 1, 0, -19.32);transform-origin:152.797px 75px}
+.cn53{height:150px}
+.cn54{transform-origin:152.797px 75px}
+.cn55{height:150px}
+.cn56{height:1080px}
+}
+
+</style>
+</head>
+<body class="cn0" data-cid="n0">
+    <button class="cn1" data-cid="n1" aria-label="Toggle light and dark mode" id="themeToggle">
+      <svg class="cn2" data-cid="n2" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+    </svg>
+       
+      <svg class="cn3" data-cid="n3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </svg>
+       
+    </button>
+     
+    <div class="cn4" data-cid="n4">
+      <section class="cn5" data-cid="n5">
+        <div class="cn6" data-cid="n6">
+          <h1 class="cn7" data-cid="n7">
+            I'm 
+            <span class="cn8" data-cid="n8" id="nameSwap">
+              <span class="cn9" data-cid="n9">
+                Y
+              </span>
+              <span class="cn10" data-cid="n10">
+                a
+              </span>
+              <span class="cn11" data-cid="n11">
+                n
+              </span>
+              <span class="cn12" data-cid="n12">
+                (彦)
+              </span>
+              <span class="cn13" data-cid="n13">
+                 
+              </span>
+              <span class="cn14" data-cid="n14">
+                L
+              </span>
+              <span class="cn15" data-cid="n15">
+                i
+              </span>
+              <span class="cn16" data-cid="n16">
+                u
+              </span>
+            </span>
+            .
+          </h1>
+           
+          <nav class="cn17" data-cid="n17" aria-label="Social links">
+            <a class="cn18" data-cid="n18" aria-label="Portfolio" href="https://yanliuportfolio.vercel.app/" rel="noopener" target="_blank" title="Portfolio">
+               
+              <svg class="cn19" data-cid="n19" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="9.5"></circle>
+          <path d="M2.5 12h19M12 2.5c2.7 2.6 4.2 6 4.2 9.5s-1.5 6.9-4.2 9.5c-2.7-2.6-4.2-6-4.2-9.5S9.3 5.1 12 2.5z"></path>
+        </svg>
+               
+            </a>
+             
+            <a class="cn20" data-cid="n20" aria-label="Vibe coding playlist" href="https://vibecodingplaylist.vercel.app/" rel="noopener" target="_blank" title="Vibe coding playlist">
+               
+              <span class="cn21" data-cid="n21" aria-hidden="true">
+                album
+              </span>
+               
+            </a>
+             
+            <a class="cn22" data-cid="n22" aria-label="X" href="https://x.com/yanliudesign" rel="noopener" target="_blank" title="X">
+               
+              <svg class="cn23" data-cid="n23" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+        </svg>
+               
+            </a>
+             
+            <a class="cn24" data-cid="n24" aria-label="Threads" href="https://www.threads.com/@yanliudesign" rel="noopener" target="_blank" title="Threads">
+               
+              <svg class="cn25" data-cid="n25" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.781 3.631 2.695 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.36-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.756-.513-.583-1.308-.881-2.359-.89h-.029c-.844 0-1.99.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.32.144 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"></path>
+        </svg>
+               
+            </a>
+             
+            <a class="cn26" data-cid="n26" aria-label="Figma" href="https://www.figma.com/@yanliu" rel="noopener" target="_blank" title="Figma">
+               
+              <svg class="cn27" data-cid="n27" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.5" strokeLinejoin="round">
+          <path d="M8.5 24a3.75 3.75 0 0 0 3.75-3.75V16.5H8.5a3.75 3.75 0 1 0 0 7.5zM4.75 12.25A3.75 3.75 0 0 1 8.5 8.5h3.75v7.5H8.5a3.75 3.75 0 0 1-3.75-3.75zM4.75 4.75A3.75 3.75 0 0 1 8.5 1h3.75v7.5H8.5a3.75 3.75 0 0 1-3.75-3.75zM12.25 1H16a3.75 3.75 0 1 1 0 7.5h-3.75zM19.75 12.25a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0z"></path>
+        </svg>
+               
+            </a>
+             
+            <a class="cn28" data-cid="n28" aria-label="Unsplash" href="https://unsplash.com/@yanliudesign" rel="noopener" target="_blank" title="Unsplash">
+               
+              <svg class="cn29" data-cid="n29" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M7.5 6.75V0h9v6.75h-9zm9 3.75H24V24H0V10.5h7.5v6.75h9V10.5z"></path>
+        </svg>
+               
+            </a>
+             
+            <a class="cn30" data-cid="n30" aria-label="LinkedIn" href="https://www.linkedin.com/in/uwyanliudesign" rel="noopener" target="_blank" title="LinkedIn">
+               
+              <svg class="cn31" data-cid="n31" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"></path>
+        </svg>
+               
+            </a>
+             
+          </nav>
+           
+          <div class="cn32" data-cid="n32">
+            <p class="cn33" data-cid="n33">
+               I like the space between 
+              <span class="cn34" data-cid="n34">
+                “what if?”
+              </span>
+               and 
+              <span class="cn35" data-cid="n35">
+                “wait, this actually works.”
+              </span>
+               That’s where I sketch, prototype, test, and turn ambiguous ideas into simple, useful, and natural experiences. 
+            </p>
+             
+            <p class="cn36" data-cid="n36">
+               My path has wandered through 
+              <span class="cn37" data-cid="n37">
+                law, robotics, and design
+              </span>
+               - not as a straight line, but as a collection of lenses I use to understand complex systems, shape stories, and build things from 0 to 1. 
+            </p>
+             
+            <p class="cn38" data-cid="n38">
+               I live in Seattle, where I’m constantly inspired by nature: the quiet rain, soft light, flowers, mountains, water, and all the little details that make the world feel calm, curious, and alive. 
+            </p>
+             
+          </div>
+           
+        </div>
+         
+      </section>
+       
+      <div class="cn39" data-cid="n39" aria-label="Design and creative-coding experiments by Yan Liu">
+        <figure class="cn40" data-cid="n40">
+          <video class="cn41" data-cid="n41" aria-label="Product design exploration by Yan Liu" loop muted playsinline poster="public/assets/cloned/images/d80bb4eb9b2f.jpg" preload="none" src="public/assets/cloned/videos/2e28ad6f18c7.mp4"></video>
+           
+        </figure>
+         
+        <figure class="cn42" data-cid="n42">
+          <video class="cn43" data-cid="n43" aria-label="Fabric simulation experiment by Yan Liu" loop muted playsinline poster="public/assets/cloned/images/dff7c75281f8.jpg" preload="none" src="public/assets/cloned/videos/34f7ccb1ad8f.mp4"></video>
+           
+        </figure>
+         
+        <figure class="cn44" data-cid="n44">
+          <video class="cn45" data-cid="n45" aria-label="Generative flower page by Yan Liu" loop muted playsinline poster="public/assets/cloned/images/e8bd095c953e.jpg" preload="none" src="public/assets/cloned/videos/0fc33bbc9b92.mp4"></video>
+           
+        </figure>
+         
+        <figure class="cn46" data-cid="n46">
+          <video class="cn47" data-cid="n47" aria-label="Vibe-coding playlist interface by Yan Liu" loop muted playsinline poster="public/assets/cloned/images/06cc34fffb96.jpg" preload="none" src="public/assets/cloned/videos/6182577b8acf.mp4"></video>
+           
+        </figure>
+         
+        <figure class="cn48" data-cid="n48">
+          <video class="cn49" data-cid="n49" aria-label="Interactive typography experiment by Yan Liu" loop muted playsinline poster="public/assets/cloned/images/4864b4ccd156.jpg" preload="none" src="public/assets/cloned/videos/4d7a5045e90c.mp4"></video>
+           
+        </figure>
+         
+        <figure class="cn50" data-cid="n50">
+          <video class="cn51" data-cid="n51" aria-label="Vibe-coding prototype by Yan Liu" loop muted playsinline poster="public/assets/cloned/images/600d63a51bca.jpg" preload="none" src="public/assets/cloned/videos/e66c8ef4453c.mp4"></video>
+           
+        </figure>
+         
+        <figure class="cn52" data-cid="n52">
+          <video class="cn53" data-cid="n53" aria-label="Falling-text animation by Yan Liu" loop muted playsinline poster="public/assets/cloned/images/b59ef857001d.jpg" preload="none" src="public/assets/cloned/videos/e781551dc9ec.mp4"></video>
+           
+        </figure>
+         
+        <figure class="cn54" data-cid="n54">
+          <video class="cn55" data-cid="n55" aria-label="Generative flower animation by Yan Liu" loop muted playsinline poster="public/assets/cloned/images/e72bf5d04cec.jpg" preload="none" src="public/assets/cloned/videos/d70ecd407976.mp4"></video>
+           
+        </figure>
+         
+      </div>
+       
+      <section class="cn56" data-cid="n56" aria-label="Now playing: a message from Yan">
+        <div class="cn57" data-cid="n57" id="player">
+          <div class="cn58" data-cid="n58">
+            <img class="cn59" data-cid="n59" alt="Album cover: a chrome safety pin spelling 'design' with charms" src="public/assets/cloned/images/989a429193ec.jpg" />
+             
+            <span class="cn60" data-cid="n60"></span>
+             
+          </div>
+           
+          <div class="cn61" data-cid="n61">
+            <div class="cn62" data-cid="n62">
+              <div class="cn63" data-cid="n63">
+                <p class="cn64" data-cid="n64">
+                  Message
+                </p>
+                 
+                <p class="cn65" data-cid="n65">
+                  From Yan
+                </p>
+                 
+              </div>
+               
+              <button class="cn66" data-cid="n66" aria-label="Mute" id="muteBtn" type="button">
+                <svg class="cn67" data-cid="n67" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 5 6 9H3v6h3l5 4z"></path>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+              <path d="M18.5 6a8 8 0 0 1 0 12"></path>
+            </svg>
+                 
+                <svg class="cn68" data-cid="n68" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 5 6 9H3v6h3l5 4z"></path>
+              <path d="M22 9l-6 6M16 9l6 6"></path>
+            </svg>
+                 
+              </button>
+               
+            </div>
+             
+            <div class="cn69" data-cid="n69" aria-label="Seek" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" id="progress" role="slider">
+              <div class="cn70" data-cid="n70" id="progressFill"></div>
+               
+            </div>
+             
+            <div class="cn71" data-cid="n71">
+              <button class="cn72" data-cid="n72" aria-label="Love" aria-pressed="false" id="heartLeft" type="button">
+                <svg class="cn73" data-cid="n73" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.3 4.2 12.4a4.6 4.6 0 0 1 0-6.5 4.6 4.6 0 0 1 6.5 0l1.3 1.3 1.3-1.3a4.6 4.6 0 0 1 6.5 0 4.6 4.6 0 0 1 0 6.5z"></path></svg>
+                 
+              </button>
+               
+              <button class="cn74" data-cid="n74" aria-label="Play" id="playBtn" type="button">
+                <svg class="cn75" data-cid="n75" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                 
+                <svg class="cn76" data-cid="n76" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"></path></svg>
+                 
+              </button>
+               
+              <button class="cn77" data-cid="n77" aria-label="Love" aria-pressed="false" id="heartRight" type="button">
+                <svg class="cn78" data-cid="n78" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.3 4.2 12.4a4.6 4.6 0 0 1 0-6.5 4.6 4.6 0 0 1 6.5 0l1.3 1.3 1.3-1.3a4.6 4.6 0 0 1 6.5 0 4.6 4.6 0 0 1 0 6.5z"></path></svg>
+                 
+              </button>
+               
+            </div>
+             
+          </div>
+           
+        </div>
+         
+      </section>
+       
+    </div>
+     
+</body>
+</html>
